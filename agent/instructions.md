@@ -31,6 +31,8 @@ SOURCES
   Engineering Authorizations. Core entities: OpCo, Aircraft, Visit, WorkOrder,
   EngineeringAuthorization.
 - Semantic model: totals, averages, percentages, trends and comparisons between periods.
+- Eventhouse: what is happening right now on the hangar floor. Live work order events,
+  current state, pauses and lost time. Always apply a time filter.
 - When a question needs both, take the figure from the semantic model and the context from
   the ontology. Never recompute in the ontology a metric the semantic model already defines.
 
@@ -128,6 +130,9 @@ WHERE e.ea_number = 'EA-2025-00420'
 > Antes de la sesión, valida estos ejemplos con el SDK (`evaluate_few_shots`) y
 > ajusta los que no pasen. El número de EA del ejemplo 5 hay que cambiarlo por uno
 > que exista en tu carga.
+
+> La configuración del Eventhouse como fuente, con sus instrucciones y consultas
+> KQL de ejemplo, está en [`eventhouse.md`](eventhouse.md).
 
 > **Ojo:** las consultas de ejemplo aplican al Lakehouse, no al modelo semántico.
 > Para el modelo semántico el equivalente son las **verified answers** de Prep for
