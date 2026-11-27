@@ -133,6 +133,19 @@ Eventhouse, sin mover datos ni duplicar definiciones.
 
 ---
 
+## Construirla
+
+Dos caminos. A mano en el canvas, con el menú **+ Add** de la pestaña Home, o con
+el **agente de ontología**, que la arma en una conversación a partir de este
+mismo documento.
+
+Para la sesión usamos el agente: ver
+[`CREAR-CON-AGENTE.md`](CREAR-CON-AGENTE.md). Trae la indicación lista, el
+truco de adjuntar este archivo como diccionario, y las tres advertencias que
+importan en una demo en vivo.
+
+---
+
 ## Enriquecerla
 
 Las entidades y relaciones son el esqueleto. Lo que decide si el agente acierta

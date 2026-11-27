@@ -12,10 +12,11 @@ sintético, cada quien en su propio workspace.
 Un agente de datos sobre un dominio MRO, de punta a punta:
 
 ```
-CSV ──► Lakehouse (Delta) ──┐
-                            ├──► Ontología ──► Data agent ──► Microsoft 365 Copilot
-Eventos ──► Eventhouse ─────┘                      │
-                                                   └──► Activator (alertas)
+CSV ──────► Lakehouse ────┬──► Modelo semántico ──┐
+                          │                       ├──► Data agent ──► M365 Copilot
+Eventos ──► Eventhouse ───┴──► Ontología ─────────┘
+                 │
+                 └──► Activator (alertas)
 ```
 
 Y sobre esa base medimos qué consume, qué tarda y qué palancas existen.
@@ -54,27 +55,16 @@ Revisa [`PRERREQUISITOS.md`](PRERREQUISITOS.md). Resumen:
 
 ## Paso a paso
 
-### 1. Cargar los datos (15 min)
+### 1. Cargar los datos (12 min)
 
 1. Crea un Lakehouse llamado `lh_mroh_workshop`.
 2. Importa `notebooks/01_cargar_datos.ipynb` al workspace.
 3. Adjunta el Lakehouse al notebook y ejecútalo completo.
 
-Deja 6 tablas Delta listas y compactadas. Si tu tenant bloquea la salida a
+Deja 7 tablas Delta listas y compactadas. Si tu tenant bloquea la salida a
 GitHub, pon `USAR_URL = False` y sube los CSV a `Files/raw/` a mano.
 
-### 2. Construir la ontología (20 min)
-
-Sigue [`ontology/ONTOLOGIA.md`](ontology/ONTOLOGIA.md): 5 entidades, 5 relaciones
-y los enlaces de datos al Lakehouse.
-
-Para que rinda el tiempo, se construyen **Visit**, **WorkOrder** y
-**EngineeringAuthorization** en vivo. **OpCo** y **Aircraft** quedan de ejercicio.
-
-Después, [`ontology/ENRIQUECER-ONTOLOGIA.md`](ontology/ENRIQUECER-ONTOLOGIA.md):
-sinónimos bilingües, reglas de negocio y métricas traídas del modelo semántico.
-
-### 3. Construir el modelo semántico (15 min)
+### 2. Construir el modelo semántico (16 min)
 
 Sigue [`semantic-model/MODELO-SEMANTICO.md`](semantic-model/MODELO-SEMANTICO.md):
 modelo Direct Lake, relaciones, medidas DAX y configuración de Prep for AI.
@@ -82,9 +72,25 @@ modelo Direct Lake, relaciones, medidas DAX y configuración de Prep for AI.
 Después, `notebooks/02_enriquecer_modelo.ipynb` aplica por código las
 descripciones de las 76 columnas, los formatos y el orden de los meses.
 
-Es el bloque que más mueve la aguja en rendimiento, y el que suele faltar.
+Va primero por dos razones: es el bloque que más mueve la aguja en rendimiento,
+y sus medidas son las que luego viajan a la ontología como métricas.
 
-### 4. Crear el data agent (15 min)
+### 3. Construir la ontología (16 min)
+
+El diseño está en [`ontology/ONTOLOGIA.md`](ontology/ONTOLOGIA.md): 5 entidades,
+5 relaciones y los enlaces de datos al Lakehouse.
+
+Se construye con el **agente de ontología**, siguiendo
+[`ontology/CREAR-CON-AGENTE.md`](ontology/CREAR-CON-AGENTE.md). Son las 5
+entidades de una vez, en una conversación, en vez de 3 a mano en el canvas.
+
+Después, [`ontology/ENRIQUECER-ONTOLOGIA.md`](ontology/ENRIQUECER-ONTOLOGIA.md):
+sinónimos bilingües, reglas de negocio y las métricas del modelo semántico.
+
+Aquí se ven **las dos rutas**: construirla desde cero sobre el Lakehouse, que es
+lo que haremos, o generarla desde el modelo semántico que acabamos de armar.
+
+### 4. Crear el data agent (12 min)
 
 Sigue [`agent/instructions.md`](agent/instructions.md): descripción,
 instrucciones, consultas de ejemplo y las preguntas de prueba.
@@ -92,7 +98,7 @@ instrucciones, consultas de ejemplo y las preguntas de prueba.
 Se conectan **las dos fuentes**: la ontología para el significado y el modelo
 semántico para los números validados.
 
-### 5. Tiempo real (15 min)
+### 5. Tiempo real (10 min)
 
 1. Crea un Eventhouse llamado `eh_mroh_workshop`.
 2. Ejecuta `kql/01_eventhouse_setup.kql` en el queryset.
@@ -105,17 +111,17 @@ semántico para los números validados.
 5. Enlaza la serie de tiempo a la entidad **WorkOrder** y pregúntale al agente
    por lo que está pasando ahora.
 
-### 6. Rendimiento y costo (15 min)
+### 6. Rendimiento y costo (13 min)
 
 Ver [`PALANCAS.md`](PALANCAS.md): dónde mirar en la Capacity Metrics app, qué
 mueve la aguja y qué no.
 
-### 7. Fabric por MCP (10 min)
+### 7. Fabric por MCP (5 min)
 
 Ver [`CLAUDE-FABRIC.md`](CLAUDE-FABRIC.md): los servidores MCP que publica
 Microsoft, qué puede crear cada uno y cómo no cambia el gobierno.
 
-### 8. Preguntas (10 min)
+### 8. Preguntas (5 min)
 
 ---
 
@@ -125,7 +131,7 @@ Microsoft, qué puede crear cada uno y cómo no cambia el gobierno.
 data/batch/        CSV de las tablas históricas
 data/realtime/     CSV de eventos del hangar
 notebooks/         Notebooks de carga y de enriquecimiento del modelo
-ontology/          Plano de la ontología y su enriquecimiento
+ontology/          Diseño de la ontología, cómo crearla y cómo enriquecerla
 semantic-model/    Modelo Direct Lake, medidas DAX y Prep for AI
 agent/             Instrucciones y consultas de ejemplo del agente
 kql/               Scripts del Eventhouse
