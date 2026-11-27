@@ -6,7 +6,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "notebooks", "01_cargar_datos.ipynb")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
-RAW = "https://raw.githubusercontent.com/REEMPLAZAR-ORG/fabric-iq-mroh-workshop/main"
+RAW = "https://raw.githubusercontent.com/Kepler2412/fabric-iq-mroh-workshop/main"
 
 cells = []
 
