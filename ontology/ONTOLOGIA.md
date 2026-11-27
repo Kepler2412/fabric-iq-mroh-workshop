@@ -120,6 +120,21 @@ El documento que dice cómo proceder con una reparación. Es el corazón del cas
 El nombre de la relación es parte del vocabulario: el agente lo usa para razonar.
 Nombres como `rel_01` obligan al modelo a adivinar.
 
+**Cada relación necesita además su enlace de datos**, es decir por qué columnas
+se unen las dos entidades:
+
+| Relación | Propiedad origen | Propiedad destino |
+|---|---|---|
+| opera | `OpCo.opco_code` | `Visit.opco_code` |
+| se realiza sobre | `Visit.aircraft_id` | `Aircraft.aircraft_id` |
+| contiene | `Visit.visit_id` | `WorkOrder.visit_id` |
+| autorizada por | `WorkOrder.work_order_id` | `EngineeringAuthorization.work_order_id` |
+| emite | `OpCo.opco_code` | `EngineeringAuthorization.opco_code` |
+
+Sin ese enlace la relación existe en el papel pero no genera instancias, no se
+visualiza y el agente no puede recorrerla. Es el paso que más se queda a medias,
+incluso creando la ontología con el agente.
+
 ---
 
 ## Serie de tiempo

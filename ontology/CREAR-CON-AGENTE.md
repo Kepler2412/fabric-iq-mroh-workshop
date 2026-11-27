@@ -120,7 +120,10 @@ Qué revisar, en este orden:
 
 1. **Las llaves.** Que cada entidad use la que pediste y no una columna parecida.
 2. **Los enlaces de datos.** Que apunten a la tabla correcta del Lakehouse.
-3. **Las relaciones.** Que la dirección y la cardinalidad tengan sentido.
+3. **Las relaciones.** Que la dirección y la cardinalidad tengan sentido, y
+   sobre todo **que tengan enlace de datos**. Es lo más común que quede a medias:
+   la relación aparece pero sin las columnas que unen las dos entidades. El paso
+   6 lo resuelve.
 4. **Las propiedades bilingües.** Que no haya descartado las columnas `_es` o `_en`
    por parecerle redundantes.
 
@@ -137,7 +140,76 @@ muestra la ontología.
 El agente suele ofrecer **Test the ontology**. Acéptalo, o pídele que genere
 preguntas representativas y las responda contra los datos enlazados.
 
-### 6. Enriquecerla
+### 6. Completar el enlace de las relaciones
+
+**Esto casi siempre hay que hacerlo a mano, aunque el agente haya creado las
+relaciones.** No es una falla: un tipo de relación puede existir sin enlace de
+datos, y mientras no lo tenga no genera instancias, no se visualiza en el detalle
+de la entidad y el agente no puede recorrerla.
+
+Dicho de otro modo: la relación está declarada, pero no sabe **por qué columnas**
+unir las dos entidades.
+
+Para cada una de las 5 relaciones:
+
+1. Selecciónala en el canvas para abrir su configuración.
+2. Deja **Use mapping table** apagado. En nuestro modelo las llaves foráneas ya
+   viven en la tabla hija, así que la relación une una columna de la entidad
+   origen con una de la entidad destino, sin tabla intermedia.
+3. En **Origin entity type**, despliega **Property 1** y elige la columna.
+4. En **Target entity type**, despliega **Property 1** y elige la columna.
+5. **Save**. Aparece un aviso de que la ontología se actualizó.
+
+Las cinco, con sus columnas:
+
+| Relación | Origen | Propiedad origen | Destino | Propiedad destino |
+|---|---|---|---|---|
+| opera | `OpCo` | `opco_code` | `Visit` | `opco_code` |
+| se realiza sobre | `Visit` | `aircraft_id` | `Aircraft` | `aircraft_id` |
+| contiene | `Visit` | `visit_id` | `WorkOrder` | `visit_id` |
+| autorizada por | `WorkOrder` | `work_order_id` | `EngineeringAuthorization` | `work_order_id` |
+| emite | `OpCo` | `opco_code` | `EngineeringAuthorization` | `opco_code` |
+
+> Si alguna de esas propiedades no existe en la entidad, el agente la descartó
+> por parecerle redundante. Agrégala primero desde **Bind data → Properties**,
+> y después enlaza la relación.
+
+**Al terminar, refresca el modelo de grafo.** Los cambios de datos no se reflejan
+solos: hay que refrescar el elemento de ontología para que las instancias de
+relación aparezcan.
+
+Si prefieres pedírselo al agente, en **modo Act**:
+
+```
+Las relaciones existen pero no tienen enlace de datos. Enlázalas así, sin
+usar tabla de mapeo, uniendo directamente las columnas de cada entidad:
+
+- opera: OpCo.opco_code con Visit.opco_code
+- se realiza sobre: Visit.aircraft_id con Aircraft.aircraft_id
+- contiene: Visit.visit_id con WorkOrder.visit_id
+- autorizada por: WorkOrder.work_order_id con EngineeringAuthorization.work_order_id
+- emite: OpCo.opco_code con EngineeringAuthorization.opco_code
+
+Si alguna de esas propiedades no existe en la entidad, agrégala primero desde
+el binding de datos. Muéstrame qué vas a cambiar antes de aplicarlo.
+```
+
+### 7. Verificar que quedaron
+
+Abre el detalle de una entidad: si la relación tiene enlace, aparece en la
+sección **Relationships** con sus instancias. Si sigue sin verse, el enlace no
+quedó.
+
+Prueba rápida en el chat del agente:
+
+```
+¿Cuántas órdenes de trabajo tiene la visita con más horas no rutinarias?
+```
+
+Esa pregunta obliga a recorrer `Visit` → `WorkOrder`. Si responde, la relación
+está enlazada. Si dice que no puede relacionarlas, falta el enlace.
+
+### 8. Enriquecerla
 
 Ya con la definición publicada, sigue con
 [`ENRIQUECER-ONTOLOGIA.md`](ENRIQUECER-ONTOLOGIA.md): sinónimos bilingües,
