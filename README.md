@@ -76,6 +76,9 @@ Para que rinda el tiempo, se construyen **Visit**, **WorkOrder** y
 Sigue [`semantic-model/MODELO-SEMANTICO.md`](semantic-model/MODELO-SEMANTICO.md):
 modelo Direct Lake, relaciones, medidas DAX y configuración de Prep for AI.
 
+Después, `notebooks/02_enriquecer_modelo.ipynb` aplica por código las
+descripciones de las 76 columnas, los formatos y el orden de los meses.
+
 Es el bloque que más mueve la aguja en rendimiento, y el que suele faltar.
 
 ### 4. Crear el data agent (15 min)
@@ -118,7 +121,7 @@ Microsoft, qué puede crear cada uno y cómo no cambia el gobierno.
 ```
 data/batch/        CSV de las tablas históricas
 data/realtime/     CSV de eventos del hangar
-notebooks/         Notebook de carga para Fabric
+notebooks/         Notebooks de carga y de enriquecimiento del modelo
 ontology/          Plano de la ontología
 semantic-model/    Modelo Direct Lake, medidas DAX y Prep for AI
 agent/             Instrucciones y consultas de ejemplo del agente

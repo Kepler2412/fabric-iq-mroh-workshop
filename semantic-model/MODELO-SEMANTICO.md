@@ -181,6 +181,53 @@ DIVIDE (
 
 ---
 
+## Enriquecer el modelo
+
+Las medidas con descripción son el piso, no el techo. Microsoft lo plantea así:
+*un modelo inflado de columnas y medidas que nadie usa le mete ruido al
+generador de DAX y baja la exactitud*. El metadato es lo que lo corrige.
+
+Son 76 columnas. Escribirlas a mano no es viable, así que va por código:
+[`notebooks/02_enriquecer_modelo.ipynb`](../notebooks/02_enriquecer_modelo.ipynb),
+con `semantic-link-labs` sobre el Tabular Object Model.
+
+| Qué aplica | Por qué importa |
+|---|---|
+| Descripción en las 6 tablas y las 76 columnas | El agente las lee para decidir qué campo usar |
+| Vocabulario bilingüe dentro de la descripción | Encuentra el término en español o en inglés |
+| Ocultar 6 llaves técnicas | Evita que agrupe por un id sin significado |
+| Formato en 14 columnas y 16 medidas | La respuesta sale en la unidad que el negocio espera |
+| `month_name` ordenado por `month_number` | Enero, Febrero, Marzo y no Abril, Agosto, Diciembre |
+| Sin agregación en años y números de mes | Que no sume 2024 + 2025 = 4049 |
+| Carpetas en las 16 medidas | Producción, Trabajo, Ingeniería y Tiempo |
+
+### El vocabulario bilingüe va en la descripción
+
+Esta es la decisión de diseño que vale explicar en la sesión. Lo natural sería
+usar **sinónimos** de Q&A, pero Microsoft está retirando esas experiencias. Y el
+data agent lee las descripciones de todos modos.
+
+Así que cada descripción lleva los dos idiomas y los términos de taller:
+
+```
+work_order  →  "Orden de trabajo (work order, WO, tarjeta, task card).
+                Tarea dentro de una visita..."
+
+visit       →  "Visita de mantenimiento (maintenance visit, check,
+                evento de hangar, input)..."
+```
+
+Con eso, "¿cuántas tarjetas abiertas hay?" y "how many open work orders?"
+resuelven al mismo campo, sin inflar las instrucciones del agente.
+
+### Lo que no se aplica por código
+
+1. **Marcar la tabla de fechas**: `date` → *Mark as date table*, columna `date_key`.
+2. **Prep for AI**: vive en Power BI, es la siguiente sección.
+3. **Best Practice Analyzer**: desde el menú del modelo semántico.
+
+---
+
 ## Prep for AI
 
 Es la pieza que casi nadie configura, y es donde se gana la exactitud. Vive en
