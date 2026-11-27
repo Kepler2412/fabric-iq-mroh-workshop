@@ -133,6 +133,21 @@ Eventhouse, sin mover datos ni duplicar definiciones.
 
 ---
 
+## Enriquecerla
+
+Las entidades y relaciones son el esqueleto. Lo que decide si el agente acierta
+es el metadato: descripciones, **sinónimos** y **reglas de negocio**.
+
+La ontología da más juego que el modelo semántico en esto. Los sinónimos son
+nativos y no se retiran, al contrario de los de Q&A, y las reglas de negocio no
+tienen equivalente del otro lado.
+
+Ver [`ENRIQUECER-ONTOLOGIA.md`](ENRIQUECER-ONTOLOGIA.md): la tabla de sinónimos
+bilingües, las 10 reglas del dominio MRO y la indicación lista para pegar en el
+agente de ontología.
+
+---
+
 ## Decisiones de diseño que vale la pena discutir
 
 **Qué no modelar.** `part_consumption` tiene 52.000 filas y aporta poco al caso de

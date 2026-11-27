@@ -71,6 +71,9 @@ y los enlaces de datos al Lakehouse.
 Para que rinda el tiempo, se construyen **Visit**, **WorkOrder** y
 **EngineeringAuthorization** en vivo. **OpCo** y **Aircraft** quedan de ejercicio.
 
+Después, [`ontology/ENRIQUECER-ONTOLOGIA.md`](ontology/ENRIQUECER-ONTOLOGIA.md):
+sinónimos bilingües, reglas de negocio y métricas traídas del modelo semántico.
+
 ### 3. Construir el modelo semántico (15 min)
 
 Sigue [`semantic-model/MODELO-SEMANTICO.md`](semantic-model/MODELO-SEMANTICO.md):
@@ -122,7 +125,7 @@ Microsoft, qué puede crear cada uno y cómo no cambia el gobierno.
 data/batch/        CSV de las tablas históricas
 data/realtime/     CSV de eventos del hangar
 notebooks/         Notebooks de carga y de enriquecimiento del modelo
-ontology/          Plano de la ontología
+ontology/          Plano de la ontología y su enriquecimiento
 semantic-model/    Modelo Direct Lake, medidas DAX y Prep for AI
 agent/             Instrucciones y consultas de ejemplo del agente
 kql/               Scripts del Eventhouse
