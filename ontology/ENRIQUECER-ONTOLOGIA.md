@@ -102,6 +102,29 @@ mantenida en un solo lugar.
 
 ---
 
+> **Problema conocido.** Microsoft documenta que el data agent **no funciona con
+> una ontología que use modelos semánticos para el enlace de datos**. Traer
+> métricas podría caer en ese caso. Pruébalo antes de mostrarlo: si el agente
+> empieza a fallar después de agregar métricas, es esto. La alternativa que no
+> tiene el problema es la del workshop: conectar el modelo semántico como
+> **fuente aparte del agente**, no como enlace de la ontología.
+
+---
+
+## Problemas conocidos
+
+Vale tenerlos a mano durante la sesión.
+
+| Síntoma | Causa y salida |
+|---|---|
+| El agente falla tras agregar métricas | El data agent no funciona con ontologías enlazadas a modelos semánticos. Conecta el modelo como fuente aparte |
+| Errores en consultas en lenguaje natural | Nombres de relación duplicados. Los nuestros son únicos, pero si el agente los regeneró, revísalo |
+| Los resultados no agregan bien | Agrega `Support group by in GQL` a las instrucciones del agente |
+| Las primeras consultas fallan | El agente tarda en inicializarse. Espera unos minutos y repite |
+| No aparece el tipo de elemento data agent | Falta el ajuste de tenant **Data agent item types (preview)** |
+
+---
+
 ## Cómo aplicarlo
 
 Tres caminos, de más práctico a más preciso.
