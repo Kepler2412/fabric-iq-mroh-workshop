@@ -1,0 +1,119 @@
+// =====================================================================
+// Workshop de Fabric IQ - Configuracion del Eventhouse
+// Ejecutar en el KQL Queryset de la base de datos del Eventhouse.
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// 1. Tabla de eventos del hangar
+// ---------------------------------------------------------------------
+.create-merge table WorkOrderEvents (
+    event_id: string,
+    event_time: datetime,
+    event_type: string,
+    work_order_id: string,
+    visit_id: string,
+    opco_code: string,
+    bay_id: string,
+    technician_id: string,
+    ata_chapter: string,
+    wo_type: string,
+    pause_reason_en: string,
+    pause_reason_es: string,
+    pause_duration_min: int
+)
+
+// Mapeo para la ingesta desde Eventstream (JSON)
+.create-or-alter table WorkOrderEvents ingestion json mapping 'WorkOrderEventsMapping'
+'['
+'  {"column":"event_id","Properties":{"Path":"$.event_id"}},'
+'  {"column":"event_time","Properties":{"Path":"$.event_time"}},'
+'  {"column":"event_type","Properties":{"Path":"$.event_type"}},'
+'  {"column":"work_order_id","Properties":{"Path":"$.work_order_id"}},'
+'  {"column":"visit_id","Properties":{"Path":"$.visit_id"}},'
+'  {"column":"opco_code","Properties":{"Path":"$.opco_code"}},'
+'  {"column":"bay_id","Properties":{"Path":"$.bay_id"}},'
+'  {"column":"technician_id","Properties":{"Path":"$.technician_id"}},'
+'  {"column":"ata_chapter","Properties":{"Path":"$.ata_chapter"}},'
+'  {"column":"wo_type","Properties":{"Path":"$.wo_type"}},'
+'  {"column":"pause_reason_en","Properties":{"Path":"$.pause_reason_en"}},'
+'  {"column":"pause_reason_es","Properties":{"Path":"$.pause_reason_es"}},'
+'  {"column":"pause_duration_min","Properties":{"Path":"$.pause_duration_min"}}'
+']'
+
+// Retencion y cache: palanca directa de costo en el Eventhouse.
+// Cache caliente corto = menos CU. Ajustar segun la ventana que consultan.
+.alter table WorkOrderEvents policy retention "{'SoftDeletePeriod':'365.00:00:00','Recoverability':'Enabled'}"
+.alter table WorkOrderEvents policy caching hot = 30d
+
+
+// ---------------------------------------------------------------------
+// 2. Carga inicial desde el CSV del repositorio
+//    (alternativa al Eventstream, para arrancar con datos historicos)
+// ---------------------------------------------------------------------
+// .ingest into table WorkOrderEvents
+//   (h'https://raw.githubusercontent.com/<org>/<repo>/main/data/realtime/work_order_events.csv')
+//   with (format='csv', ignoreFirstRecord=true)
+
+
+// ---------------------------------------------------------------------
+// 3. Funciones de negocio
+//    Las funciones (UDF) tambien las aprovecha el data agent al generar KQL,
+//    asi que vale la pena nombrarlas en el lenguaje del negocio.
+// ---------------------------------------------------------------------
+
+// Estado actual de cada orden de trabajo, segun el ultimo evento
+.create-or-alter function with (docstring = 'Ultimo estado conocido de cada orden de trabajo')
+    EstadoActualOrdenes() {
+    WorkOrderEvents
+    | summarize arg_max(event_time, event_type, opco_code, bay_id, ata_chapter, wo_type)
+        by work_order_id, visit_id
+}
+
+// Tiempo perdido por pausas, agrupado por motivo
+.create-or-alter function with (docstring = 'Horas perdidas por motivo de pausa en una ventana')
+    HorasPerdidasPorMotivo(ventana: timespan = 7d) {
+    WorkOrderEvents
+    | where event_time > ago(ventana) and event_type == "WorkPaused"
+    | extend motivo = coalesce(pause_reason_es, pause_reason_en)
+    | summarize eventos = count(), horas_perdidas = round(sum(pause_duration_min) / 60.0, 1)
+        by opco_code, motivo
+    | order by horas_perdidas desc
+}
+
+// Ordenes detenidas por encima de un umbral: insumo para la alerta
+.create-or-alter function with (docstring = 'Ordenes pausadas que superan el umbral de minutos')
+    OrdenesDetenidas(umbral_min: int = 240) {
+    WorkOrderEvents
+    | where event_time > ago(24h)
+    | summarize arg_max(event_time, event_type, pause_reason_es, pause_duration_min, opco_code, bay_id)
+        by work_order_id, visit_id
+    | where event_type == "WorkPaused" and pause_duration_min >= umbral_min
+    | project visit_id, work_order_id, opco_code, bay_id,
+              motivo = pause_reason_es, minutos_detenida = pause_duration_min, event_time
+    | order by minutos_detenida desc
+}
+
+
+// ---------------------------------------------------------------------
+// 4. Consultas de exploracion para la sesion
+// ---------------------------------------------------------------------
+
+// Pulso del hangar en los ultimos 60 minutos
+WorkOrderEvents
+| where event_time > ago(60m)
+| summarize eventos = count() by bin(event_time, 5m), event_type
+| render timechart
+
+// Motivos de pausa de la ultima semana
+HorasPerdidasPorMotivo(7d)
+
+// Ordenes detenidas ahora mismo
+OrdenesDetenidas(240)
+
+// Deteccion de anomalias en el ritmo de cierre de ordenes
+WorkOrderEvents
+| where event_time > ago(30d) and event_type == "WorkCompleted"
+| make-series cierres = count() default = 0
+    on event_time from ago(30d) to now() step 6h by opco_code
+| extend (anomalias, puntaje, linea_base) = series_decompose_anomalies(cierres, 1.5)
+| render anomalychart with (anomalycolumns = anomalias)

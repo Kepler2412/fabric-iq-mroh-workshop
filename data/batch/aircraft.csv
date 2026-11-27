@@ -1,0 +1,121 @@
+aircraft_id,registration,aircraft_type,manufacturer,category,operator_name,year_built,total_flight_hours,total_cycles
+AC0001,HK-654EF,A320-200,Airbus,Narrowbody,TransAndes Cargo,2013,33793,19547
+AC0002,XA-575BF,B737-900ER,Boeing,Narrowbody,Caribe Express,2010,10675,36121
+AC0003,N557SU,A320neo,Airbus,Narrowbody,AirLatam,2021,57015,21968
+AC0004,PR-132RH,A330-200,Airbus,Widebody,AirLatam,2020,19074,29214
+AC0005,HK-832PS,B737-900ER,Boeing,Narrowbody,NorthStar Airways,2008,38003,19441
+AC0006,HK-198EL,B737-900ER,Boeing,Narrowbody,Caribe Express,2006,39933,15028
+AC0007,N985XV,A321-200,Airbus,Narrowbody,Caribe Express,2005,61892,23447
+AC0008,HK-554VJ,B737-800,Boeing,Narrowbody,TransAndes Cargo,2011,8785,10084
+AC0009,YS-875TS,B757-200,Boeing,Narrowbody,Caribe Express,2019,60033,23427
+AC0010,XA-998JD,A320neo,Airbus,Narrowbody,Altiplano Air,2007,29311,6642
+AC0011,PR-178FX,B737-900ER,Boeing,Narrowbody,AirLatam,2005,56245,18580
+AC0012,YS-401BR,A321-200,Airbus,Narrowbody,TransAndes Cargo,2005,26043,21559
+AC0013,YS-406CT,A320neo,Airbus,Narrowbody,Altiplano Air,2013,38595,6080
+AC0014,XA-423FZ,E190,Embraer,Regional,Caribe Express,2022,59227,27824
+AC0015,YS-592QT,A320neo,Airbus,Narrowbody,Mar Azul Airways,2021,58471,32779
+AC0016,XA-130RF,B737-900ER,Boeing,Narrowbody,Altiplano Air,2020,66847,22736
+AC0017,PR-575CC,B737-800,Boeing,Narrowbody,Pacifico Air,2008,61911,8378
+AC0018,PR-822YJ,A330-200,Airbus,Widebody,NorthStar Airways,2012,15162,18962
+AC0019,PR-671KW,B757-200,Boeing,Narrowbody,Mar Azul Airways,2014,44660,37866
+AC0020,XA-937SS,E190,Embraer,Regional,AirLatam,2007,21829,18912
+AC0021,XA-234EC,A320neo,Airbus,Narrowbody,AirLatam,2021,59969,8448
+AC0022,XA-436XK,A330-200,Airbus,Widebody,Mar Azul Airways,2015,53800,14507
+AC0023,N137QA,A320-200,Airbus,Narrowbody,NorthStar Airways,2017,26280,32041
+AC0024,XA-650JC,E190,Embraer,Regional,Mar Azul Airways,2016,39393,6784
+AC0025,XA-346NX,A330-200,Airbus,Widebody,AirLatam,2015,69848,24234
+AC0026,N188RQ,A320-200,Airbus,Narrowbody,Caribe Express,2016,44264,17146
+AC0027,N214XA,A320neo,Airbus,Narrowbody,Caribe Express,2007,18587,29462
+AC0028,YS-727RE,A320-200,Airbus,Narrowbody,Mar Azul Airways,2011,34472,20890
+AC0029,N301HT,A330-200,Airbus,Widebody,AirLatam,2012,48411,9115
+AC0030,N734FW,A320neo,Airbus,Narrowbody,Pacifico Air,2012,23677,29056
+AC0031,N715HN,B737-800,Boeing,Narrowbody,Mar Azul Airways,2010,56809,30356
+AC0032,HK-720JD,E190,Embraer,Regional,NorthStar Airways,2006,38964,19535
+AC0033,YS-581WY,E190,Embraer,Regional,Mar Azul Airways,2009,48894,5613
+AC0034,PR-678NU,B737-900ER,Boeing,Narrowbody,Caribe Express,2004,56215,8224
+AC0035,PR-189XW,B737-800,Boeing,Narrowbody,Altiplano Air,2006,37118,6202
+AC0036,HK-689GL,E190,Embraer,Regional,AirLatam,2005,15162,21801
+AC0037,XA-229PF,A330-200,Airbus,Widebody,Altiplano Air,2007,50956,25112
+AC0038,HK-265YF,B737-800,Boeing,Narrowbody,Golfo Airlines,2005,40333,31420
+AC0039,PR-273KD,B737-900ER,Boeing,Narrowbody,Pacifico Air,2014,15757,17293
+AC0040,HK-161FE,B737-900ER,Boeing,Narrowbody,Caribe Express,2008,41262,15289
+AC0041,HK-170VQ,A321-200,Airbus,Narrowbody,TransAndes Cargo,2008,56059,10866
+AC0042,XA-450KG,A321-200,Airbus,Narrowbody,Caribe Express,2019,53879,25685
+AC0043,HK-531RT,E190,Embraer,Regional,NorthStar Airways,2021,70422,19204
+AC0044,PR-443FG,B737-900ER,Boeing,Narrowbody,AirLatam,2006,23930,8966
+AC0045,HK-844PV,B737-800,Boeing,Narrowbody,TransAndes Cargo,2004,46447,27680
+AC0046,PR-198NF,A330-200,Airbus,Widebody,Golfo Airlines,2010,64872,18718
+AC0047,N647UV,A320-200,Airbus,Narrowbody,NorthStar Airways,2008,42465,25526
+AC0048,N613QV,A321-200,Airbus,Narrowbody,Caribe Express,2008,36227,12433
+AC0049,HK-282ED,A320-200,Airbus,Narrowbody,Pacifico Air,2007,69360,27903
+AC0050,PR-814NM,E190,Embraer,Regional,AirLatam,2011,17201,29129
+AC0051,YS-779ZQ,A320neo,Airbus,Narrowbody,Mar Azul Airways,2019,26753,11681
+AC0052,PR-211VB,A320-200,Airbus,Narrowbody,Altiplano Air,2022,66830,13670
+AC0053,YS-209ER,A320neo,Airbus,Narrowbody,AirLatam,2012,62505,33943
+AC0054,XA-294BS,B757-200,Boeing,Narrowbody,Mar Azul Airways,2005,60258,10368
+AC0055,PR-192WR,B757-200,Boeing,Narrowbody,NorthStar Airways,2004,58958,27179
+AC0056,HK-248CN,A320neo,Airbus,Narrowbody,AirLatam,2006,68750,34458
+AC0057,YS-475QV,A320neo,Airbus,Narrowbody,TransAndes Cargo,2014,40134,35157
+AC0058,N567XM,A320neo,Airbus,Narrowbody,NorthStar Airways,2005,48946,28013
+AC0059,N491UU,B737-900ER,Boeing,Narrowbody,Caribe Express,2020,24179,17166
+AC0060,N669TJ,A320neo,Airbus,Narrowbody,Pacifico Air,2009,8338,32635
+AC0061,N800EA,A330-200,Airbus,Widebody,Pacifico Air,2012,51882,6055
+AC0062,YS-825LR,E190,Embraer,Regional,Pacifico Air,2016,57683,18372
+AC0063,XA-227VS,B737-900ER,Boeing,Narrowbody,Pacifico Air,2017,49094,13566
+AC0064,HK-613TR,B737-800,Boeing,Narrowbody,Caribe Express,2010,37655,23378
+AC0065,PR-773DJ,A321-200,Airbus,Narrowbody,NorthStar Airways,2011,64304,7127
+AC0066,XA-997UY,A320neo,Airbus,Narrowbody,Pacifico Air,2014,11673,24834
+AC0067,N725JB,A320-200,Airbus,Narrowbody,Mar Azul Airways,2007,37473,15812
+AC0068,HK-464NH,B737-800,Boeing,Narrowbody,TransAndes Cargo,2020,64756,7319
+AC0069,YS-998PF,B737-900ER,Boeing,Narrowbody,AirLatam,2013,29532,8745
+AC0070,YS-181UC,B737-900ER,Boeing,Narrowbody,Pacifico Air,2008,52176,32524
+AC0071,XA-322LL,E190,Embraer,Regional,Mar Azul Airways,2019,62179,28688
+AC0072,PR-101VH,B737-900ER,Boeing,Narrowbody,TransAndes Cargo,2008,25839,15541
+AC0073,YS-738SG,A320-200,Airbus,Narrowbody,AirLatam,2022,35194,17538
+AC0074,HK-770LM,B737-800,Boeing,Narrowbody,Golfo Airlines,2022,35619,7817
+AC0075,N301QS,B737-800,Boeing,Narrowbody,Golfo Airlines,2018,52113,18872
+AC0076,N910CE,A321-200,Airbus,Narrowbody,AirLatam,2019,61459,25568
+AC0077,N434KD,B757-200,Boeing,Narrowbody,Mar Azul Airways,2022,59448,17907
+AC0078,PR-903ZQ,A320-200,Airbus,Narrowbody,Altiplano Air,2013,66921,20443
+AC0079,YS-966QL,A320-200,Airbus,Narrowbody,TransAndes Cargo,2007,20491,5855
+AC0080,XA-454DS,A321-200,Airbus,Narrowbody,Golfo Airlines,2022,12570,4895
+AC0081,XA-936EY,E190,Embraer,Regional,Pacifico Air,2022,10174,28348
+AC0082,HK-197EW,A320-200,Airbus,Narrowbody,Golfo Airlines,2012,55359,32665
+AC0083,YS-825YA,B737-900ER,Boeing,Narrowbody,TransAndes Cargo,2017,21130,34307
+AC0084,XA-908MB,A321-200,Airbus,Narrowbody,Pacifico Air,2004,45792,27364
+AC0085,HK-391KV,E190,Embraer,Regional,TransAndes Cargo,2012,30004,24115
+AC0086,HK-324DY,B737-800,Boeing,Narrowbody,Pacifico Air,2017,38365,12103
+AC0087,HK-888YL,A330-200,Airbus,Widebody,Golfo Airlines,2015,37022,31758
+AC0088,PR-254AW,B737-800,Boeing,Narrowbody,TransAndes Cargo,2007,27470,14095
+AC0089,N238DB,A320-200,Airbus,Narrowbody,NorthStar Airways,2010,56473,10781
+AC0090,YS-535WP,B737-900ER,Boeing,Narrowbody,Pacifico Air,2013,43610,7317
+AC0091,N152PW,A330-200,Airbus,Widebody,Altiplano Air,2016,14757,36205
+AC0092,XA-182XC,A320neo,Airbus,Narrowbody,NorthStar Airways,2018,15925,13268
+AC0093,HK-898HK,A320neo,Airbus,Narrowbody,Pacifico Air,2008,20072,21847
+AC0094,HK-814KH,A320-200,Airbus,Narrowbody,TransAndes Cargo,2021,36878,6286
+AC0095,XA-671PU,A330-200,Airbus,Widebody,Golfo Airlines,2015,25538,18574
+AC0096,HK-264ZW,A320neo,Airbus,Narrowbody,AirLatam,2006,67645,18773
+AC0097,XA-907TV,E190,Embraer,Regional,AirLatam,2017,36999,13969
+AC0098,HK-608YZ,B757-200,Boeing,Narrowbody,Caribe Express,2004,14739,19767
+AC0099,PR-695FJ,A321-200,Airbus,Narrowbody,AirLatam,2013,52797,14458
+AC0100,PR-519EM,B737-800,Boeing,Narrowbody,Caribe Express,2012,31960,9324
+AC0101,PR-264LB,A321-200,Airbus,Narrowbody,Caribe Express,2014,18342,21104
+AC0102,N927XB,B737-900ER,Boeing,Narrowbody,TransAndes Cargo,2021,51459,7005
+AC0103,PR-473WT,E190,Embraer,Regional,Altiplano Air,2005,57766,22712
+AC0104,PR-126CN,E190,Embraer,Regional,Golfo Airlines,2012,44021,35454
+AC0105,XA-928RP,B757-200,Boeing,Narrowbody,TransAndes Cargo,2013,70246,32180
+AC0106,HK-346CA,A330-200,Airbus,Widebody,Pacifico Air,2021,13253,12756
+AC0107,XA-692EW,E190,Embraer,Regional,Altiplano Air,2020,28072,28253
+AC0108,PR-341ZG,E190,Embraer,Regional,Altiplano Air,2021,46915,4760
+AC0109,PR-413GV,B737-900ER,Boeing,Narrowbody,Pacifico Air,2014,10807,5110
+AC0110,XA-347TF,A330-200,Airbus,Widebody,NorthStar Airways,2013,14643,23902
+AC0111,PR-855SY,A320-200,Airbus,Narrowbody,Caribe Express,2011,35431,33829
+AC0112,YS-351NL,B757-200,Boeing,Narrowbody,Mar Azul Airways,2007,10077,27135
+AC0113,YS-902GW,A321-200,Airbus,Narrowbody,TransAndes Cargo,2017,23222,32054
+AC0114,N508GS,A320neo,Airbus,Narrowbody,Caribe Express,2018,44680,23920
+AC0115,XA-462QZ,A330-200,Airbus,Widebody,Altiplano Air,2010,59401,7322
+AC0116,YS-728TS,A320neo,Airbus,Narrowbody,AirLatam,2009,19996,35909
+AC0117,YS-865PQ,A330-200,Airbus,Widebody,Caribe Express,2009,67121,8743
+AC0118,N414XS,A320-200,Airbus,Narrowbody,Golfo Airlines,2013,56970,4708
+AC0119,XA-314FB,A320-200,Airbus,Narrowbody,Caribe Express,2006,63106,17105
+AC0120,PR-212SG,B737-800,Boeing,Narrowbody,TransAndes Cargo,2008,30691,30952

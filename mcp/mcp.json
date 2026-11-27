@@ -1,0 +1,32 @@
+{
+  "_comentario": [
+    "Configuración de ejemplo para un cliente MCP (Claude, VS Code, Copilot CLI).",
+    "Los tres primeros servidores son los que hacen falta para el workshop.",
+    "El de ontología y el del data agent necesitan los IDs de tu workspace:",
+    "reemplaza los marcadores antes de usarlos.",
+    "Fabric Core escribe; Fabric IQ y los demás son de solo lectura.",
+    "El cliente resuelve el OAuth contra Entra ID en el primer uso."
+  ],
+
+  "mcpServers": {
+    "fabric-core": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/core"
+    },
+
+    "fabric-iq": {
+      "type": "http",
+      "url": "https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq"
+    },
+
+    "fabric-data-agent": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/workspaces/WORKSPACE_ID/dataagents/DATA_AGENT_ID/agent"
+    },
+
+    "fabric-ontology": {
+      "type": "http",
+      "url": "https://agent365.svc.cloud.microsoft/mcp/environments/ENVIRONMENT_ID/servers/mcp_FabricIQOntology/workspaces/WORKSPACE_ID/ontologies/ONTOLOGY_ITEM_ID"
+    }
+  }
+}

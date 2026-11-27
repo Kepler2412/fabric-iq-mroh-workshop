@@ -1,0 +1,5 @@
+opco_code,opco_name,city,country_code,timezone,bay_count,opened_year,certifications
+ANV-SAL,AeroNova El Salvador,San Salvador,SV,America/El_Salvador,18,1998,"FAA Part-145, EASA Part-145, DGAC"
+ANV-JAX,AeroNova Jacksonville,Jacksonville,US,America/New_York,6,2006,"EASA Part-145, FAA Part-145"
+ANV-QRO,AeroNova Queretaro,Queretaro,MX,America/Mexico_City,5,2012,"EASA Part-145, FAA Part-145"
+ANV-RNG,AeroNova Rionegro,Rionegro,CO,America/Bogota,4,2021,"EASA Part-145, FAA Part-145"
